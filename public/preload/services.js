@@ -133,6 +133,16 @@ window.services = {
 
   obsidianOpen (filePath, vault) {
     try {
+      if (process.platform === 'darwin') {
+        let uri
+        if (vault) {
+          uri = `obsidian://open?vault=${encodeURIComponent(vault)}&file=${encodeURIComponent(filePath)}`
+        } else {
+          uri = `obsidian://open?file=${encodeURIComponent(filePath)}`
+        }
+        execSync(`open "${uri}"`, { encoding: 'utf-8', timeout: 5000 })
+        return true
+      }
       let vaultPrefix = vault ? `vault="${vault}" ` : ''
       runObsidian(`${vaultPrefix}open path="${filePath}"`, 5000)
       return true

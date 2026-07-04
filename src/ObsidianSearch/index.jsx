@@ -178,17 +178,7 @@ export default function ObsidianSearch ({ enterAction }) {
           e.preventDefault()
           e.stopPropagation()
           if (results[selectedIndex]) {
-            const item = results[selectedIndex]
-            if (e.ctrlKey || e.metaKey) {
-              // Ctrl+Enter: always open
-              openNote(item.path)
-            } else if (expandedPaths.has(item.path)) {
-              // Expanded: Enter opens the note
-              openNote(item.path)
-            } else {
-              // Collapsed: Enter expands
-              toggleExpand(item.path)
-            }
+            openNote(results[selectedIndex].path)
           }
           break
         case 'Tab':
@@ -278,7 +268,7 @@ export default function ObsidianSearch ({ enterAction }) {
             <div className='obs-search-hint'>输入关键词开始搜索 Obsidian 笔记</div>
             <div className='obs-search-shortcuts'>
               <span>↑↓ 导航</span>
-              <span>↵ 展开/打开</span>
+              <span>↵ 打开笔记</span>
               <span>Esc 关闭</span>
             </div>
           </div>
@@ -296,7 +286,7 @@ export default function ObsidianSearch ({ enterAction }) {
                   <div key={`${item.path}-${index}-${results.length}`} className='obs-search-file-group' onMouseLeave={() => handleItemMouseLeave(item.path)}>
                   <div
                     className={`obs-search-item ${index === selectedIndex ? 'obs-search-item--selected' : ''}`}
-                    onClick={() => isExpanded ? openNote(item.path) : toggleExpand(item.path)}
+                    onClick={() => openNote(item.path)}
                     onDoubleClick={() => openNote(item.path)}
                     onMouseEnter={() => setSelectedIndex(index)}
                   >
