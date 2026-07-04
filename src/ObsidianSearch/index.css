@@ -1,0 +1,255 @@
+.obs-search {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  user-select: none;
+}
+
+/* Header */
+.obs-search-header {
+  display: flex;
+  align-items: center;
+  padding: 8px 12px;
+  border-bottom: 1px solid rgba(128, 128, 128, 0.2);
+  flex-shrink: 0;
+}
+
+.obs-search-vault-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  font-size: 12px;
+  line-height: 1.5;
+  border-radius: 4px;
+  background: rgba(88, 164, 246, 0.15);
+  color: var(--color-text, #333);
+  border: none;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.obs-search-vault-btn:hover {
+  background: rgba(88, 164, 246, 0.25);
+}
+
+.obs-search-vault-arrow {
+  font-size: 10px;
+  opacity: 0.6;
+}
+
+/* Vault picker dropdown */
+.obs-search-vault-picker {
+  position: absolute;
+  top: 38px;
+  left: 12px;
+  right: 12px;
+  max-height: 200px;
+  overflow-y: auto;
+  background: var(--bg-primary, #fff);
+  border: 1px solid rgba(128, 128, 128, 0.25);
+  border-radius: 6px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+  z-index: 10;
+}
+
+.obs-search-vault-item {
+  padding: 8px 12px;
+  cursor: pointer;
+  font-size: 13px;
+  line-height: 1.4;
+  transition: background 0.1s;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.obs-search-vault-item:hover {
+  background: rgba(88, 164, 246, 0.1);
+}
+
+.obs-search-vault-name {
+  font-weight: 500;
+}
+
+.obs-search-vault-path {
+  font-size: 11px;
+  opacity: 0.5;
+}
+
+/* Body */
+.obs-search-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 4px 0;
+}
+
+/* States */
+.obs-search-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  color: rgba(128, 128, 128, 0.6);
+  font-size: 14px;
+  text-align: center;
+}
+
+.obs-search-hint {
+  margin-bottom: 12px;
+  font-size: 15px;
+  color: rgba(128, 128, 128, 0.8);
+}
+
+.obs-search-shortcuts {
+  display: flex;
+  gap: 16px;
+  font-size: 11px;
+  opacity: 0.5;
+}
+
+.obs-search-error {
+  padding: 12px 16px;
+  margin: 8px 12px;
+  background: rgba(255, 99, 99, 0.1);
+  border-radius: 4px;
+  color: #e74c3c;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.obs-search-loading {
+  padding: 16px;
+  text-align: center;
+  font-size: 13px;
+  color: rgba(128, 128, 128, 0.6);
+}
+
+/* List */
+.obs-search-list {
+  padding: 4px 0;
+}
+
+.obs-search-file-group {
+  border-bottom: 1px solid rgba(128, 128, 128, 0.08);
+}
+
+.obs-search-file-group:last-child {
+  border-bottom: none;
+}
+
+.obs-search-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px 8px 8px;
+  cursor: pointer;
+  transition: background 0.1s;
+  border-left: 3px solid transparent;
+}
+
+.obs-search-item:hover {
+  background: rgba(88, 164, 246, 0.06);
+}
+
+.obs-search-item--selected {
+  background: rgba(88, 164, 246, 0.12);
+  border-left-color: rgb(88, 164, 246);
+}
+
+.obs-search-chevron {
+  font-size: 10px;
+  color: rgba(128, 128, 128, 0.5);
+  flex-shrink: 0;
+  width: 14px;
+  text-align: center;
+  transition: transform 0.15s;
+}
+
+.obs-search-chevron--open {
+  transform: rotate(90deg);
+}
+
+.obs-search-item-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.obs-search-item-name {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--color-text, #333);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.obs-search-item-path {
+  font-size: 11px;
+  color: rgba(128, 128, 128, 0.5);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.obs-search-match-count {
+  font-size: 11px;
+  color: rgba(128, 128, 128, 0.4);
+  flex-shrink: 0;
+  padding: 1px 6px;
+  background: rgba(128, 128, 128, 0.08);
+  border-radius: 8px;
+}
+
+/* Context panel (expanded) */
+.obs-search-context-panel {
+  padding: 4px 12px 8px 34px;
+}
+
+.obs-search-context-line {
+  font-size: 12px;
+  line-height: 1.6;
+  color: rgba(128, 128, 128, 0.65);
+  padding: 1px 0;
+  white-space: pre-wrap;
+  word-break: break-all;
+  font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+}
+
+.obs-search-highlight {
+  background: rgba(255, 213, 79, 0.4);
+  color: inherit;
+  border-radius: 2px;
+  padding: 0 1px;
+}
+
+/* Dark mode */
+@media (prefers-color-scheme: dark) {
+  .obs-search-vault-btn {
+    color: var(--color-text, #ddd);
+  }
+
+  .obs-search-vault-picker {
+    background: var(--bg-primary, #3a3a3a);
+    border-color: rgba(200, 200, 200, 0.15);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+  }
+
+  .obs-search-item-name {
+    color: var(--color-text, #ddd);
+  }
+
+  .obs-search-item:hover {
+    background: rgba(88, 164, 246, 0.08);
+  }
+
+  .obs-search-item--selected {
+    background: rgba(88, 164, 246, 0.18);
+  }
+
+  .obs-search-highlight {
+    background: rgba(255, 213, 79, 0.3);
+  }
+}

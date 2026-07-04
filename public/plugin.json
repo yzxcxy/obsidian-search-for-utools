@@ -1,0 +1,33 @@
+{
+  "main": "index.html",
+  "preload": "preload/services.js",
+  "logo": "logo.png",
+  "development": {
+    "main": "http://localhost:5173"
+  },
+  "pluginSetting": {
+    "single": true,
+    "height": 520
+  },
+  "features": [
+    {
+      "code": "obsidian-search",
+      "explain": "搜索 Obsidian vault 中的笔记，上下键选中后回车打开",
+      "cmds": [
+        "搜索笔记",
+        "obs",
+        {
+          "type": "regex",
+          "label": "obs 搜索内容",
+          "match": "^obs (.*)",
+          "minLength": 4
+        },
+        {
+          "type": "over",
+          "label": "搜索 Obsidian 笔记",
+          "minLength": 1
+        }
+      ]
+    }
+  ]
+}

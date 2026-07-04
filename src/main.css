@@ -1,0 +1,61 @@
+:root {
+  --blue: rgb(88, 164, 246);
+  --light: #fff;
+  --bg-primary: #fff;
+  --color-text: #333;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden;
+}
+
+#root {
+  height: 100%;
+}
+
+button {
+  border: none;
+  cursor: pointer;
+}
+
+@media (prefers-color-scheme: light) {
+  body {
+    background-color: #f4f4f4;
+    color: #333;
+  }
+  ::-webkit-scrollbar-track-piece {
+    background-color: #f4f4f4;
+  }
+  ::-webkit-scrollbar-thumb {
+    border-color: #f4f4f4;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-primary: #303133;
+    --color-text: #ddd;
+  }
+  &::-webkit-scrollbar-track-piece {
+    background-color: #303133;
+  }
+  &::-webkit-scrollbar-thumb {
+    background-color: #666;
+    border-color: #303133;
+  }
+  body {
+    background-color: #303133;
+    color: #ddd;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-thumb {
+  border-radius: 3px;
+}
